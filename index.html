@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevStreak</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #111827;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+
+    .container {
+      width: 350px;
+      background: #1f2937;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #8b5cf6;
+    }
+
+    .task-box {
+      background: #374151;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .task-box h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #8b5cf6;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #7c3aed;
+    }
+
+    .completed {
+      background: #10b981 !important;
+    }
+
+    .streak {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #f59e0b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🔥 DevStreak</h1>
+
+    <div class="task-box">
+      <h2>Daily Task</h2>
+      <p>Code for 15 Minutes</p>
+      <button id="dailyBtn">Complete Daily ✅</button>
+    </div>
+
+    <div class="task-box">
+      <h2>Weekly Task</h2>
+      <p>Upload 1 Project to GitHub</p>
+      <button id="weeklyBtn">Complete Weekly ✅</button>
+    </div>
+
+    <div class="streak">
+      🔥 Current Streak: <span id="streak">0</span>
+    </div>
+  </div>
+
+  <script>
+    let streak = localStorage.getItem("streak") || 0;
+    document.getElementById("streak").innerText = streak;
+
+    const dailyBtn = document.getElementById("dailyBtn");
+    const weeklyBtn = document.getElementById("weeklyBtn");
+
+    dailyBtn.addEventListener("click", () => {
+      dailyBtn.classList.add("completed");
+      dailyBtn.innerText = "Daily Completed ✅";
+
+      streak++;
+      localStorage.setItem("streak", streak);
+      document.getElementById("streak").innerText = streak;
+    });
+
+    weeklyBtn.addEventListener("click", () => {
+      weeklyBtn.classList.add("completed");
+      weeklyBtn.innerText = "Weekly Completed ✅";
+    });
+  </script>
+
+</body>
+</html>
